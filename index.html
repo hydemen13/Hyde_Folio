@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hyde Mendez | Web Developer & UI/UX Strategist</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            alabaster: '#FAF7F5',
+            blush: {
+              50: '#FDF8F9',
+              100: '#F9ECEF',
+              200: '#F2D7DD',
+              300: '#E5B7C1',
+              400: '#D48C94',
+              500: '#C87D87',
+              600: '#A85D68',
+              700: '#874550',
+            },
+            plum: {
+              800: '#2D2228',
+              900: '#241C21',
+              950: '#181216',
+            },
+            mauve: '#6B5B63',
+            champagne: '#EADCE0',
+          },
+          boxShadow: {
+            soft: '0 12px 36px -8px rgba(168, 93, 104, 0.10)',
+            glow: '0 0 40px -10px rgba(212, 140, 148, 0.35)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom subtle editorial flourishes */
+    .glass-nav {
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .editorial-grid-bg {
+      background-image: radial-gradient(rgba(200, 125, 135, 0.16) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .dark .editorial-grid-bg {
+      background-image: radial-gradient(rgba(212, 140, 148, 0.12) 1px, transparent 1px);
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .animate-float-slow {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+    .animate-float-delayed {
+      animation: floatSlow 6s ease-in-out 2s infinite;
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #cv-printable, #cv-printable * { visibility: visible; }
+      #cv-printable {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-alabaster text-plum-900 dark:bg-plum-950 dark:text-[#F6EFF2] font-sans antialiased selection:bg-blush-200 selection:text-plum-900 transition-colors duration-300 overflow-x-hidden">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Sticky Glassmorphic Navbar -->
+  <header class="sticky top-0 z-40 w-full glass-nav bg-alabaster/85 dark:bg-plum-950/85 border-b border-champagne/80 dark:border-plum-800/80 transition-colors">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Brand Monogram -->
+      <a href="#home" class="group flex items-center gap-2.5 focus:outline-none">
+        <span class="w-9 h-9 rounded-full bg-gradient-to-br from-blush-400 to-blush-600 text-white flex items-center justify-center font-serif italic font-bold text-lg shadow-sm group-hover:scale-105 transition-transform">
+          H
+        </span>
+        <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-plum-900 dark:text-white">
+          HYDE<span class="text-blush-500">MENDEZ</span>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-mauve dark:text-blush-200/80">
+        <a href="#home" class="nav-link hover:text-blush-600 dark:hover:text-blush-300 transition-colors">Home</a>
+        <a href="#about" class="nav-link hover:text-blush-600 dark:hover:text-blush-300 transition-colors">About</a>
+        <a href="#experience" class="nav-link hover:text-blush-600 dark:hover:text-blush-300 transition-colors">Experience</a>
+        <a href="#projects" class="nav-link hover:text-blush-600 dark:hover:text-blush-300 transition-colors">Projects</a>
+        <a href="#certs" class="nav-link hover:text-blush-600 dark:hover:text-blush-300 transition-colors">Certs</a>
+        <a href="#education" class="nav-link hover:text-blush-600 dark:hover:text-blush-300 transition-colors">Education</a>
+        <a href="#contact" class="nav-link hover:text-blush-600 dark:hover:text-blush-300 transition-colors">Contact</a>
+      </nav>
+
+      <!-- Actions: Theme Toggle & Mobile Menu Button -->
+      <div class="flex items-center gap-2.5">
+        <button id="theme-toggle" aria-label="Toggle editorial color theme" class="p-2.5 rounded-full border border-champagne dark:border-plum-800 bg-white/80 dark:bg-plum-900/80 text-plum-900 dark:text-blush-200 hover:border-blush-400 transition-all shadow-sm">
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <!-- Moon Icon (shown in light mode) -->
+          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a href="#contact" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-plum-900 text-white dark:bg-blush-500 dark:text-white hover:bg-blush-600 dark:hover:bg-blush-400 transition-colors shadow-sm">
+          Let's Talk
+        </a>
+
+        <button id="mobile-menu-btn" aria-label="Open navigation menu" class="md:hidden p-2.5 rounded-xl border border-champagne dark:border-plum-800 bg-white/80 dark:bg-plum-900/80 text-plum-900 dark:text-blush-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-champagne dark:border-plum-800 bg-alabaster/95 dark:bg-plum-950/95 px-6 py-4 space-y-2">
+      <a href="#home" class="mobile-link block py-2 text-sm font-medium hover:text-blush-600">Home</a>
+      <a href="#about" class="mobile-link block py-2 text-sm font-medium hover:text-blush-600">About</a>
+      <a href="#experience" class="mobile-link block py-2 text-sm font-medium hover:text-blush-600">Experience</a>
+      <a href="#projects" class="mobile-link block py-2 text-sm font-medium hover:text-blush-600">Projects</a>
+      <a href="#certs" class="mobile-link block py-2 text-sm font-medium hover:text-blush-600">Certifications</a>
+      <a href="#education" class="mobile-link block py-2 text-sm font-medium hover:text-blush-600">Education</a>
+      <a href="#contact" class="mobile-link block py-2 text-sm font-semibold text-blush-600 dark:text-blush-300">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO SECTION -->
+    <section id="home" class="relative editorial-grid-bg pt-14 pb-20 sm:pt-24 sm:pb-28 overflow-hidden">
+      <!-- Ambient Soft Blush Orbs -->
+      <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-blush-200/50 dark:bg-blush-600/15 blur-3xl"></div>
+      <div class="pointer-events-none absolute top-32 -right-24 w-96 h-96 rounded-full bg-blush-300/40 dark:bg-blush-500/10 blur-3xl"></div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="max-w-3xl mx-auto text-center">
+          <!-- Availability Pill -->
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 dark:bg-plum-900/90 border border-champagne dark:border-plum-800 shadow-soft mb-6">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span class="text-xs font-medium tracking-wide text-mauve dark:text-blush-200">
+              Available for Freelance &amp; Creative Collaborations • Davao Del Norte, PH
+            </span>
+          </div>
+
+          <!-- Editorial Headline -->
+          <h1 class="font-serif text-4xl sm:text-6xl lg:text-[64px] font-bold leading-[1.1] tracking-tight text-plum-900 dark:text-white mb-6">
+            Hi, I’m <span class="italic font-semibold text-blush-600 dark:text-blush-400">Hyde Mendez.</span><br />
+            Delivering Professional Freelance Services &amp; Creative Digital Solutions.
+          </h1>
+
+          <!-- Subtitle -->
+          <p class="text-base sm:text-lg text-mauve dark:text-blush-100/80 leading-relaxed max-w-2xl mx-auto mb-9">
+            Freelancing is a way of working independently by offering skills and services to different clients online or offline. It allows you to work on your own schedule, choose projects, earn income, and gain experience in areas such as graphic design, video editing, writing, programming, and virtual assistance.
+          </p>
+
+          <!-- Primary & Secondary CTAs -->
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="#projects" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-plum-900 text-white dark:bg-blush-500 dark:text-white font-semibold text-sm hover:bg-blush-600 dark:hover:bg-blush-400 transition-all shadow-soft">
+              <span>Explore Portfolio</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+              </svg>
+            </a>
+            <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white/90 dark:bg-plum-900/90 border border-champagne dark:border-plum-800 text-plum-900 dark:text-blush-100 font-semibold text-sm hover:border-blush-400 transition-all shadow-sm">
+              <span>Let’s Collaborate</span>
+            </a>
+          </div>
+
+          <!-- Floating Discipline Badges -->
+          <div class="mt-12 flex flex-wrap items-center justify-center gap-3 text-xs font-medium text-mauve dark:text-blush-200/80">
+            <span class="px-3.5 py-1.5 rounded-full bg-blush-100/80 dark:bg-plum-900 border border-blush-200/70 dark:border-plum-800">✦ Freelancing</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-blush-100/80 dark:bg-plum-900 border border-blush-200/70 dark:border-plum-800">✦ Web Designer</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-blush-100/80 dark:bg-plum-900 border border-blush-200/70 dark:border-plum-800">✦ Editorial &amp; Print Layout</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT ME SECTION -->
+    <section id="about" class="py-20 sm:py-24 border-t border-champagne/70 dark:border-plum-800/70 bg-white/60 dark:bg-plum-900/30">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+          
+          <!-- Left Column: Editorial Female Designer Portrait Card -->
+          <div class="lg:col-span-5 relative flex justify-center">
+            <div class="relative w-full max-w-sm">
+              <!-- Decorative Frame Accent -->
+              <div class="absolute -inset-3 rounded-[2rem] bg-gradient-to-tr from-blush-200/70 via-blush-100/40 to-transparent dark:from-blush-600/20 dark:to-transparent -rotate-2"></div>
+              
+              <div class="relative rounded-[1.75rem] bg-alabaster dark:bg-plum-900 border border-champagne dark:border-plum-800 p-6 shadow-soft overflow-hidden">
+                <!-- Profile Image Container (Replace "profile.jpg" with your own photo file or URL) -->
+                <div class="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-gradient-to-b from-blush-100 to-blush-50 dark:from-plum-800 dark:to-plum-950 border border-blush-200/70 dark:border-plum-700/70 flex items-center justify-center">
+                  <!-- PASTE YOUR OWN IMAGE FILENAME OR URL IN THE src ATTRIBUTE BELOW -->
+                  <img
+                    src="hyde.jpg"
+                    alt="Hyde Mendez Portrait"
+                    class="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-105 text-blush-700 dark:text-blush-200 text-sm font-medium flex items-center justify-center text-center p-4"
+                  />
+                </div>
+
+                <!-- Caption Strip -->
+                <div class="mt-4 flex items-center justify-between px-1">
+                  <div>
+                    <p class="font-serif text-xl font-bold text-plum-900 dark:text-white">Hyde Mendez</p>
+                    <p class="text-xs text-mauve dark:text-blush-200/75">BSIS • Davao del Norte State College</p>
+                  </div>
+                  <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-blush-100 text-blush-700 dark:bg-blush-500/20 dark:text-blush-200">
+                    PH Based
+                  </span>
+                </div>
+              </div>
+
+              <!-- Floating Stat Badge -->
+              <div class="animate-float-slow absolute -bottom-4 -right-3 sm:-right-6 bg-white dark:bg-plum-900 border border-champagne dark:border-plum-800 rounded-2xl px-4 py-3 shadow-soft">
+                <p class="text-[11px] uppercase tracking-wider text-mauve dark:text-blush-300 font-semibold">Core Focus</p>
+                <p class="text-sm font-bold text-plum-900 dark:text-white">Freelancing &amp; Web Design</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Narrative Bio & Creative Toolkit -->
+          <div class="lg:col-span-7">
+            <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-blush-600 dark:text-blush-400 mb-3">
+              About Me
+            </span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-bold text-plum-900 dark:text-white leading-tight mb-6">
+              Merging thoughtful visual design with structured information systems.
+            </h2>
+
+            <div class="space-y-4 text-sm sm:text-base text-mauve dark:text-blush-100/80 leading-relaxed mb-8">
+              <p>
+                Hi, I’m <strong class="text-plum-900 dark:text-white font-semibold">Hyde Nara Mendez</strong>, Freelance Artist based in the Philippines. Currently, I am pursuing my <strong class="text-plum-900 dark:text-white font-semibold">Bachelor of Science in Information Systems</strong> at Davao del Norte State College.
+              </p>
+              <p>
+                A creative and passionate artist dedicated to bringing ideas to life through both traditional and digital art. From handcrafted paintings and detailed sketches to modern digital illustrations and graphic designs, every piece is created with originality, creativity, and attention to detail.
+                With experience in traditional mediums such as painting, sketching, and mixed media, combined with digital design and illustration, each project is carefully crafted to reflect emotion, personality, and artistic vision. The goal is to create meaningful visuals that not only look beautiful but also leave a lasting impression.
+              </p>
+            </div>
+
+            <!-- Creative Toolkit Pills -->
+            <div class="mb-9">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-plum-900 dark:text-blush-200 mb-3.5">
+                My Creative Toolkit
+              </h3>
+              <div class="flex flex-wrap gap-2.5">
+                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-alabaster dark:bg-plum-900 border border-champagne dark:border-plum-800 text-xs font-semibold text-plum-900 dark:text-blush-100 shadow-sm hover:border-blush-400 transition-colors">
+                  <span class="text-blush-500">⌘</span> Programmer
+                </span>
+                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-alabaster dark:bg-plum-900 border border-champagne dark:border-plum-800 text-xs font-semibold text-plum-900 dark:text-blush-100 shadow-sm hover:border-blush-400 transition-colors">
+                  <span class="text-blush-500">✒</span> Illustrator
+                </span>
+                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-alabaster dark:bg-plum-900 border border-champagne dark:border-plum-800 text-xs font-semibold text-plum-900 dark:text-blush-100 shadow-sm hover:border-blush-400 transition-colors">
+                  <span class="text-blush-500">◈</span> Figma
+                </span>
+                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-alabaster dark:bg-plum-900 border border-champagne dark:border-plum-800 text-xs font-semibold text-plum-900 dark:text-blush-100 shadow-sm hover:border-blush-400 transition-colors">
+                  <span class="text-blush-500">⌨</span> VS Code
+                </span>
+                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-alabaster dark:bg-plum-900 border border-champagne dark:border-plum-800 text-xs font-semibold text-plum-900 dark:text-blush-100 shadow-sm hover:border-blush-400 transition-colors">
+                  <span class="text-blush-500">✿</span> Vector Art
+                </span>
+                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-alabaster dark:bg-plum-900 border border-champagne dark:border-plum-800 text-xs font-semibold text-plum-900 dark:text-blush-100 shadow-sm hover:border-blush-400 transition-colors">
+                  <span class="text-blush-500">▤</span> Print Layout
+                </span>
+              </div>
+            </div>
+
+            <!-- Interactive CV Modal Trigger -->
+            <div class="flex flex-wrap items-center gap-4">
+              <button id="open-cv-btn" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-blush-500 hover:bg-blush-600 text-white font-semibold text-sm transition-all shadow-soft">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                </svg>
+                <span>View CV</span>
+              </button>
+              <a href="Mendez_CV.pdf" class="text-sm font-semibold text-blush-600 dark:text-blush-300 hover:underline underline-offset-4">
+                See Full CV Details →
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. EXPERIENCE SECTION -->
+    <section id="experience" class="py-20 sm:py-24 border-t border-champagne/70 dark:border-plum-800/70">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-14">
+          <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-blush-600 dark:text-blush-400 mb-2">
+            Experience
+          </span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-plum-900 dark:text-white">
+            Where I’ve Worked &amp; Led
+          </h2>
+        </div>
+
+        <!-- Editorial Timeline -->
+        <div class="relative border-l-2 border-blush-200 dark:border-plum-800 ml-3 sm:ml-6 space-y-10">
+          
+          <!-- Experience Item 1 -->
+          <div class="relative pl-8 sm:pl-10">
+            <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-blush-500 ring-4 ring-alabaster dark:ring-plum-950"></span>
+            <div class="rounded-3xl bg-white/90 dark:bg-plum-900/80 border border-champagne dark:border-plum-800 p-6 sm:p-8 shadow-soft hover:border-blush-400 transition-all">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-blush-100 text-blush-700 dark:bg-blush-500/20 dark:text-blush-200">
+                  2020 – 2022
+                </span>
+                <span class="text-xs font-medium text-mauve dark:text-blush-300/75">Managing Customer</span>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-plum-900 dark:text-white">
+                Employee Survey or Internal Survey
+              </h3>
+              <p class="text-sm font-semibold text-blush-600 dark:text-blush-400 mb-3">
+                Pulso Davao
+              </p>
+              <p class="text-sm text-mauve dark:text-blush-100/80 leading-relaxed">
+                Internal employee survey platform designed to gather feedback, opinions, and suggestions from employees. It helps organizations understand employee satisfaction, workplace concerns, and overall engagement to improve communication, decision-making, and the working environment.
+              </p>
+            </div>
+          </div>
+
+          <!-- Experience Item 2 -->
+          <div class="relative pl-8 sm:pl-10">
+            <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-blush-400 ring-4 ring-alabaster dark:ring-plum-950"></span>
+            <div class="rounded-3xl bg-white/90 dark:bg-plum-900/80 border border-champagne dark:border-plum-800 p-6 sm:p-8 shadow-soft hover:border-blush-400 transition-all">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-blush-100 text-blush-700 dark:bg-blush-500/20 dark:text-blush-200">
+                  2023 – 2024
+                </span>
+                <span class="text-xs font-medium text-mauve dark:text-blush-300/75">Encoding Documents</span>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-plum-900 dark:text-white">
+                Encoder
+              </h3>
+              <p class="text-sm font-semibold text-blush-600 dark:text-blush-400 mb-3">
+                Government Internship Program
+              </p>
+              <p class="text-sm text-mauve dark:text-blush-100/80 leading-relaxed">
+                An Encoder under the Government Internship Program (GIP) is responsible for encoding, organizing, and managing employee and office records, ensuring accurate data entry, maintaining digital files, and assisting with administrative tasks to support the daily operations of the government agency.
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PROJECTS SECTION -->
+    <section id="projects" class="py-20 sm:py-24 border-t border-champagne/70 dark:border-plum-800/70 bg-white/60 dark:bg-plum-900/30">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-blush-600 dark:text-blush-400 mb-2">
+              Selected Works
+            </span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-bold text-plum-900 dark:text-white">
+              Featured Projects
+            </h2>
+          </div>
+
+          <!-- Category Filter Buttons -->
+          <div class="flex flex-wrap gap-2" id="project-filters">
+            <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs font-semibold bg-plum-900 text-white dark:bg-blush-500 transition-all">
+              All Projects
+            </button>
+            <button data-filter="uiux" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-white dark:bg-plum-900 border border-champagne dark:border-plum-800 text-mauve dark:text-blush-200 hover:border-blush-400 transition-all">
+              UI/UX &amp; Systems
+            </button>
+            <button data-filter="software" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-white dark:bg-plum-900 border border-champagne dark:border-plum-800 text-mauve dark:text-blush-200 hover:border-blush-400 transition-all">
+              Software &amp; Research
+            </button>
+          </div>
+        </div>
+
+        <!-- Projects Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7" id="projects-grid">
+          
+          <!-- Project 1 -->
+          <article data-category="uiux" class="project-card group rounded-3xl bg-alabaster dark:bg-plum-900 border border-champagne dark:border-plum-800 overflow-hidden shadow-soft hover:-translate-y-1.5 hover:border-blush-400 transition-all duration-300 flex flex-col">
+            <div class="min-h-[320px] p-4 bg-gradient-to-br from-blush-100 via-blush-50 to-white dark:from-plum-800 dark:to-plum-950 flex items-center justify-center overflow-hidden">
+              <div class="relative w-[158px] h-[285px] rounded-[2rem] border-[6px] border-gray-900 dark:border-gray-700 bg-gray-900 dark:bg-gray-700 p-[3px] shadow-xl">
+                <div class="absolute top-1 left-1/2 -translate-x-1/2 w-14 h-3.5 bg-gray-900 dark:bg-gray-700 rounded-full z-10"></div>
+                <img src="iimg1.jpg" alt="Guidance Office Counseling Management Information System" class="w-full h-full object-cover rounded-[1.45rem]" />
+              </div>
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-blush-600 dark:text-blush-400 mb-1.5">
+                Human and Computer Interaction/Entrepreneirship
+              </span>
+              <h3 class="font-serif text-2xl font-bold text-plum-900 dark:text-white leading-snug mb-3">
+                HOM IEHUB
+              </h3>
+              <p class="text-sm text-mauve dark:text-blush-100/80 leading-relaxed mb-5 flex-1">
+                HomieHub is a convenient motel rental platform that helps users easily discover, book, and rent comfortable and affordable accommodations. It provides a simple and hassle-free booking experience for travelers and guests seeking a relaxing place to stay.
+
+
+              </p>
+
+              <div class="flex items-center justify-between pt-4 border-t border-champagne/80 dark:border-plum-800">
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blush-100 text-blush-700 dark:bg-plum-800 dark:text-blush-200">VSCODE</span>
+                  <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blush-100 text-blush-700 dark:bg-plum-800 dark:text-blush-200">FIGMA</span>
+                </div>
+                <button onclick="openProjectModal(0)" class="text-xs font-bold text-plum-900 dark:text-blush-300 hover:text-blush-600 transition-colors">
+                  Startup Idea →
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article data-category="uiux software" class="project-card group rounded-3xl bg-alabaster dark:bg-plum-900 border border-champagne dark:border-plum-800 overflow-hidden shadow-soft hover:-translate-y-1.5 hover:border-blush-400 transition-all duration-300 flex flex-col">
+            <div class="min-h-[320px] p-4 bg-gradient-to-br from-blush-100 via-blush-50 to-white dark:from-plum-800 dark:to-plum-950 flex items-center justify-center overflow-hidden">
+              <div class="relative w-[158px] h-[285px] rounded-[2rem] border-[6px] border-gray-900 dark:border-gray-700 bg-gray-900 dark:bg-gray-700 p-[3px] shadow-xl">
+                <div class="absolute top-1 left-1/2 -translate-x-1/2 w-14 h-3.5 bg-gray-900 dark:bg-gray-700 rounded-full z-10"></div>
+                <img src="iimg2.jpg" alt="Panabo City National High School" class="w-full h-full object-cover rounded-[1.45rem]" />
+              </div>
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-blush-600 dark:text-blush-400 mb-1.5">
+                Human and Computer Interaction/Entrepreneurship
+              </span>
+              <h3 class="font-serif text-2xl font-bold text-plum-900 dark:text-white leading-snug mb-3">
+                HOMIEHUB
+              </h3>
+              <p class="text-sm text-mauve dark:text-blush-100/80 leading-relaxed mb-5 flex-1">
+                HomieHub is a convenient motel rental platform that helps users easily discover, book, and rent comfortable and affordable accommodations. It provides a simple and hassle-free booking experience for travelers and guests seeking a relaxing place to stay.
+              </p>
+
+              <div class="flex items-center justify-between pt-4 border-t border-champagne/80 dark:border-plum-800">
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blush-100 text-blush-700 dark:bg-plum-800 dark:text-blush-200">VSCODE</span>
+                  <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blush-100 text-blush-700 dark:bg-plum-800 dark:text-blush-200">FIGMA</span>
+                </div>
+                <button onclick="openProjectModal(1)" class="text-xs font-bold text-plum-900 dark:text-blush-300 hover:text-blush-600 transition-colors">
+                  Startup Idea →
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article data-category="software" class="project-card group rounded-3xl bg-alabaster dark:bg-plum-900 border border-champagne dark:border-plum-800 overflow-hidden shadow-soft hover:-translate-y-1.5 hover:border-blush-400 transition-all duration-300 flex flex-col">
+            <div class="min-h-[320px] p-4 bg-gradient-to-br from-blush-100 via-blush-50 to-white dark:from-plum-800 dark:to-plum-950 flex items-center justify-center overflow-hidden">
+              <div class="relative w-[158px] h-[285px] rounded-[2rem] border-[6px] border-gray-900 dark:border-gray-700 bg-gray-900 dark:bg-gray-700 p-[3px] shadow-xl">
+                <div class="absolute top-1 left-1/2 -translate-x-1/2 w-14 h-3.5 bg-gray-900 dark:bg-gray-700 rounded-full z-10"></div>
+                <img src="iimg3.jpg" alt="Food Delivery Management System" class="w-full h-full object-cover rounded-[1.45rem]" />
+              </div>
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-blush-600 dark:text-blush-400 mb-1.5">
+                Human and Computer Interaction/Entepreneurship
+              </span>
+              <h3 class="font-serif text-2xl font-bold text-plum-900 dark:text-white leading-snug mb-3">
+                HOMIEHUB
+              </h3>
+              <p class="text-sm text-mauve dark:text-blush-100/80 leading-relaxed mb-5 flex-1">
+                HomieHub is a convenient motel rental platform that helps users easily discover, book, and rent comfortable and affordable accommodations. It provides a simple and hassle-free booking experience for travelers and guests seeking a relaxing place to stay.
+              </p>
+
+              <div class="flex items-center justify-between pt-4 border-t border-champagne/80 dark:border-plum-800">
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blush-100 text-blush-700 dark:bg-plum-800 dark:text-blush-200">VSCODE</span>
+                  <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blush-100 text-blush-700 dark:bg-plum-800 dark:text-blush-200">FIGMA</span>
+                </div>
+                <button onclick="openProjectModal(2)" class="text-xs font-bold text-plum-900 dark:text-blush-300 hover:text-blush-600 transition-colors">
+                  Startup Idea →
+                </button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CERTIFICATIONS SECTION -->
+    <section id="certs" class="py-20 sm:py-24 border-t border-champagne/70 dark:border-plum-800/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-14">
+          <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-blush-600 dark:text-blush-400 mb-2">
+            Credentials
+          </span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-plum-900 dark:text-white">
+            Certifications
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Cert 1 -->
+          <div class="rounded-3xl bg-white/90 dark:bg-plum-900/80 border border-champagne dark:border-plum-800 p-7 shadow-soft hover:border-blush-400 transition-all flex flex-col justify-between">
+            <div>
+              <div class="w-11 h-11 rounded-2xl bg-blush-100 dark:bg-blush-500/20 text-blush-600 dark:text-blush-300 flex items-center justify-center mb-5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                </svg>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-plum-900 dark:text-white mb-2">
+                CCNA: Introduction to Networks
+              </h3>
+              <p class="text-sm font-medium text-mauve dark:text-blush-200/80">
+                Cisco Networking Academy
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-champagne/70 dark:border-plum-800 flex items-center justify-between">
+              <span class="text-xs font-semibold text-blush-600 dark:text-blush-400">Issued Dec 2025</span>
+              <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-blush-50 dark:bg-plum-800 text-mauve dark:text-blush-200">Verified</span>
+            </div>
+          </div>
+
+          <!-- Cert 2 -->
+          <div class="rounded-3xl bg-white/90 dark:bg-plum-900/80 border border-champagne dark:border-plum-800 p-7 shadow-soft hover:border-blush-400 transition-all flex flex-col justify-between">
+            <div>
+              <div class="w-11 h-11 rounded-2xl bg-blush-100 dark:bg-blush-500/20 text-blush-600 dark:text-blush-300 flex items-center justify-center mb-5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                </svg>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-plum-900 dark:text-white mb-2">
+                SUNDAYAG 3.0
+              </h3>
+              <p class="text-sm font-medium text-mauve dark:text-blush-200/80">
+                HCI & ENTREPRENEURSHIP
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-champagne/70 dark:border-plum-800 flex items-center justify-between">
+              <span class="text-xs font-semibold text-blush-600 dark:text-blush-400">Issued Nov 2026</span>
+              <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-blush-50 dark:bg-plum-800 text-mauve dark:text-blush-200">Verified</span>
+            </div>
+          </div>
+
+          <!-- Cert 3 -->
+          <div class="rounded-3xl bg-white/90 dark:bg-plum-900/80 border border-champagne dark:border-plum-800 p-7 shadow-soft hover:border-blush-400 transition-all flex flex-col justify-between">
+            <div>
+              <div class="w-11 h-11 rounded-2xl bg-blush-100 dark:bg-blush-500/20 text-blush-600 dark:text-blush-300 flex items-center justify-center mb-5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                </svg>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-plum-900 dark:text-white mb-2">
+                CCNA: Cybersecurity
+              </h3>
+              <p class="text-sm font-medium text-mauve dark:text-blush-200/80">
+                Cisco Networking Academy
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-champagne/70 dark:border-plum-800 flex items-center justify-between">
+              <span class="text-xs font-semibold text-blush-600 dark:text-blush-400">Issued Dec 2026</span>
+              <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-blush-50 dark:bg-plum-800 text-mauve dark:text-blush-200">Verified</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. EDUCATION SECTION -->
+    <section id="education" class="py-20 sm:py-24 border-t border-champagne/70 dark:border-plum-800/70 bg-white/60 dark:bg-plum-900/30">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-blush-600 dark:text-blush-400 mb-2">
+            Academic Background
+          </span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-plum-900 dark:text-white">
+            Education
+          </h2>
+        </div>
+
+        <div class="rounded-[2rem] bg-gradient-to-br from-white via-alabaster to-blush-50 dark:from-plum-900 dark:via-plum-900 dark:to-plum-800 border border-champagne dark:border-plum-800 p-8 sm:p-10 shadow-soft relative overflow-hidden">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold bg-blush-500 text-white w-fit">
+              <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+              In Progress (BSIS)
+            </span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-mauve dark:text-blush-300">
+              Information Systems &amp; Technology
+            </span>
+          </div>
+
+          <h3 class="font-serif text-2xl sm:text-4xl font-bold text-plum-900 dark:text-white mb-2">
+            Bachelor of Science in Information Systems
+          </h3>
+          <p class="text-base font-semibold text-blush-600 dark:text-blush-400 mb-4">
+            Davao del Norte State College
+          </p>
+          <p class="text-sm sm:text-base text-mauve dark:text-blush-100/80 leading-relaxed">
+            Exploring how technology, people, and processes work together to develop effective information systems, manage data, improve business operations, and support smarter decision-making through innovative digital solutions.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CONTACT SECTION -->
+    <section id="contact" class="py-20 sm:py-28 border-t border-champagne/70 dark:border-plum-800/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          
+          <!-- Left Column: Direct Details & Socials -->
+          <div class="lg:col-span-5">
+            <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-blush-600 dark:text-blush-400 mb-3">
+              Get In Touch
+            </span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-bold text-plum-900 dark:text-white leading-tight mb-5">
+              Let’s build something unforgettable.
+            </h2>
+            <p class="text-sm sm:text-base text-mauve dark:text-blush-100/80 leading-relaxed mb-8">
+              Whether you need a responsive website, creative graphic designs, modern UI/UX interfaces, or web development solutions, my inbox is always open.
+            </p>
+
+            <div class="space-y-4">
+              <!-- Email Copy Card -->
+              <div class="rounded-2xl bg-white dark:bg-plum-900 border border-champagne dark:border-plum-800 p-4 flex items-center justify-between gap-3 shadow-sm">
+                <div>
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-mauve dark:text-blush-300">Email</p>
+                  <p id="email-text" class="text-sm font-semibold text-plum-900 dark:text-white">mendezhyde15@gmail.com</p>
+                </div>
+                <button onclick="copyEmail()" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-blush-100 hover:bg-blush-200 text-blush-700 dark:bg-plum-800 dark:text-blush-200 transition-colors">
+                  Copy
+                </button>
+              </div>
+
+              <!-- Location Card -->
+              <div class="rounded-2xl bg-white dark:bg-plum-900 border border-champagne dark:border-plum-800 p-4 shadow-sm">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-mauve dark:text-blush-300">Based In</p>
+                <p class="text-sm font-semibold text-plum-900 dark:text-white">Davao de Oro, Philippines</p>
+              </div>
+
+              <!-- Social Links Row -->
+              <div class="pt-2 flex flex-wrap gap-3">
+                <a href="https://github.com/hydemen13" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-full bg-white dark:bg-plum-900 border border-champagne dark:border-plum-800 text-xs font-semibold text-plum-900 dark:text-blush-100 hover:border-blush-400 transition-all shadow-sm">
+                  GitHub ↗
+                </a>
+                <a href="https://www.facebook.com/glxysserenity" onclick="showToast('Facebook profile link ready to connect!')" class="px-4 py-2.5 rounded-full bg-white dark:bg-plum-900 border border-champagne dark:border-plum-800 text-xs font-semibold text-plum-900 dark:text-blush-100 hover:border-blush-400 transition-all shadow-sm">
+                  Facebook ↗
+                </a>
+                <a href="https://www.linkedin.com/in/hyde-nara-mendez-ab90b8416/" onclick="showToast('LinkedIn profile link ready to connect!')" class="px-4 py-2.5 rounded-full bg-white dark:bg-plum-900 border border-champagne dark:border-plum-800 text-xs font-semibold text-plum-900 dark:text-blush-100 hover:border-blush-400 transition-all shadow-sm">
+                  LinkedIn ↗
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Message Form -->
+          <div class="lg:col-span-7">
+            <form id="contact-form" class="rounded-[2rem] bg-white/95 dark:bg-plum-900/90 border border-champagne dark:border-plum-800 p-7 sm:p-10 shadow-soft space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="sender-name" class="block text-xs font-bold uppercase tracking-wider text-mauve dark:text-blush-200 mb-2">Your Name</label>
+                  <input type="text" id="sender-name" required placeholder="Juan Dela Cruz" class="w-full px-4 py-3 rounded-xl bg-alabaster dark:bg-plum-950 border border-champagne dark:border-plum-800 text-sm text-plum-900 dark:text-white focus:outline-none focus:border-blush-500 transition-colors" />
+                </div>
+                <div>
+                  <label for="sender-email" class="block text-xs font-bold uppercase tracking-wider text-mauve dark:text-blush-200 mb-2">Email Address</label>
+                  <input type="email" id="sender-email" required placeholder="Juan@gmail.com" class="w-full px-4 py-3 rounded-xl bg-alabaster dark:bg-plum-950 border border-champagne dark:border-plum-800 text-sm text-plum-900 dark:text-white focus:outline-none focus:border-blush-500 transition-colors" />
+                </div>
+              </div>
+
+              <div>
+                <label for="project-type" class="block text-xs font-bold uppercase tracking-wider text-mauve dark:text-blush-200 mb-2">Project Scope</label>
+                <select id="project-type" class="w-full px-4 py-3 rounded-xl bg-alabaster dark:bg-plum-950 border border-champagne dark:border-plum-800 text-sm text-plum-900 dark:text-white focus:outline-none focus:border-blush-500 transition-colors">
+                  <option value="Web Development">Responsive Web Development</option>
+                  <option value="UI/UX Design">UI/UX Interface &amp; Prototyping</option>
+                  <option value="Graphic Design">Graphic Design &amp; Print Layout</option>
+                  <option value="Information System">Information System Consultation</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="sender-message" class="block text-xs font-bold uppercase tracking-wider text-mauve dark:text-blush-200 mb-2">Message</label>
+                <textarea id="sender-message" rows="4" required placeholder="Tell me about your project vision, timeline, or collaboration idea..." class="w-full px-4 py-3 rounded-xl bg-alabaster dark:bg-plum-950 border border-champagne dark:border-plum-800 text-sm text-plum-900 dark:text-white focus:outline-none focus:border-blush-500 transition-colors"></textarea>
+              </div>
+
+              <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-plum-900 text-white dark:bg-blush-500 hover:bg-blush-600 dark:hover:bg-blush-400 font-semibold text-sm transition-all shadow-soft">
+                <span>Send Message</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                </svg>
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-champagne/80 dark:border-plum-800/80 py-10 bg-white/50 dark:bg-plum-950">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-mauve dark:text-blush-200/70">
+      <div class="flex items-center gap-2">
+        <span class="font-serif text-base font-bold text-plum-900 dark:text-white">Hyde<span class="text-blush-500">Mendez</span></span>
+        <span>• Designed &amp; Developed by Hyde Nara Mendez</span>
+      </div>
+      <p>© 2026 Hyde Nara Mendez. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- MODAL 1: PROJECT CASE STUDY PREVIEW -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-plum-950/60 backdrop-blur-sm">
+    <div class="relative w-full max-w-xl rounded-3xl bg-white dark:bg-plum-900 border border-champagne dark:border-plum-800 p-7 sm:p-9 shadow-2xl">
+      <button onclick="closeProjectModal()" aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-alabaster dark:bg-plum-800 flex items-center justify-center text-plum-900 dark:text-blush-200 hover:bg-blush-100">
+        ✕
+      </button>
+      <span id="modal-category" class="inline-block text-xs font-bold uppercase tracking-wider text-blush-600 dark:text-blush-400 mb-2"></span>
+      <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-bold text-plum-900 dark:text-white mb-4"></h3>
+      <p id="modal-desc" class="text-sm text-mauve dark:text-blush-100/85 leading-relaxed mb-5"></p>
+      
+      <div class="rounded-2xl bg-alabaster dark:bg-plum-950 border border-champagne dark:border-plum-800 p-4 mb-6">
+        <p class="text-xs font-bold uppercase tracking-wider text-plum-900 dark:text-blush-200 mb-2">Key Highlights &amp; Deliverables</p>
+        <ul id="modal-highlights" class="space-y-1.5 text-xs text-mauve dark:text-blush-100/80 list-disc list-inside"></ul>
+      </div>
+
+      <div class="flex items-center justify-between">
+        <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+        <button onclick="closeProjectModal()" class="px-5 py-2 rounded-full bg-plum-900 text-white dark:bg-blush-500 text-xs font-semibold">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: PRINTABLE CV PREVIEW -->
+  <div id="cv-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-plum-950/60 backdrop-blur-sm overflow-y-auto">
+    <div id="cv-printable" class="relative w-full max-w-2xl rounded-3xl bg-white dark:bg-plum-900 border border-champagne dark:border-plum-800 p-7 sm:p-10 shadow-2xl my-8">
+      <div class="no-print flex items-center justify-between pb-4 mb-6 border-b border-champagne dark:border-plum-800">
+        <span class="text-xs font-bold uppercase tracking-wider text-blush-600 dark:text-blush-400">Curriculum Vitae Preview</span>
+        <div class="flex items-center gap-2">
+          <button onclick="window.print()" class="px-4 py-1.5 rounded-full bg-blush-500 hover:bg-blush-600 text-white text-xs font-semibold">
+            Print / Save PDF
+          </button>
+          <button id="close-cv-btn" class="w-8 h-8 rounded-full bg-alabaster dark:bg-plum-800 flex items-center justify-center text-plum-900 dark:text-blush-200">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <div class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-champagne dark:border-plum-800 pb-4">
+          <div>
+            <h2 class="font-serif text-3xl font-bold text-plum-900 dark:text-white">Hyde Nara Mendez</h2>
+            <p class="text-sm font-medium text-blush-600 dark:text-blush-400">Freelancer • Graphic Designer • Editorial & Print Layout</p>
+          </div>
+          <p class="text-xs text-mauve dark:text-blush-200">Davao Del Norte, Philippines</p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-plum-900 dark:text-blush-200 mb-1.5">Education</h4>
+          <p class="text-sm font-semibold text-plum-900 dark:text-white">Bachelor of Science in Information Systems (In Progress)</p>
+          <p class="text-xs text-mauve dark:text-blush-200/80">Davao del Norte State College</p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-plum-900 dark:text-blush-200 mb-2">Experience</h4>
+          <div class="space-y-2.5 text-xs">
+            <div>
+              <p class="font-bold text-plum-900 dark:text-white">Employee Survey or Internal Survey — Pulso Davao (2020 – 2022)</p>
+              <p class="text-mauve dark:text-blush-200/80">Managing Customer</p>
+            </div>
+            <div>
+              <p class="font-bold text-plum-900 dark:text-white">Encoder — Government Internship Program (GIP) (2023 – 2022)</p>
+              <p class="text-mauve dark:text-blush-200/80">Encoding Documents</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-plum-900 dark:text-blush-200 mb-2">Certifications</h4>
+          <ul class="text-xs text-mauve dark:text-blush-200/85 space-y-1 list-disc list-inside">
+            <li>CCNA: Cybersecurity — Cisco Networking Academy (Issued May 2026)</li>
+            <li>SUNDAYAG 3.0 — HCI/Entrepreneurship (Issued Nov 2026)</li>
+            <li>CCNA: Introduction to Network — Cisco Networking Academy (Issued Dec 2025)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Project Case Study Data
+    const projectDetails = [
+      {
+        category: "System Analysis and Design",
+        title: "Guidance Office Counseling Management Information System",
+        desc: "A comprehensive digital platform crafted to streamline student counseling appointment scheduling, confidential record keeping, and guidance counselor workflows.",
+        highlights: [
+          "Designed high-fidelity interactive user flows and wireframes in Figma.",
+          "Structured appointment booking and student counseling logs for rapid retrieval.",
+          "Focused on accessible, calming interface aesthetics tailored for student wellness."
+        ],
+        tags: ["Figma", "VS Code", "UI/UX Design"]
+      },
+      {
+        category: "Information Systems Development Plan",
+        title: "Panabo City National High School",
+        desc: "A strategic information systems roadmap engineered to modernize school records, administrative communication, and digital student services.",
+        highlights: [
+          "Conducted stakeholder workflow analysis and system requirements gathering.",
+          "Proposed integrated modules for enrollment, records, and administrative reporting.",
+          "Aligned technology recommendations with long-term institutional scalability."
+        ],
+        tags: ["Research", "Proposed System", "Systems Planning"]
+      },
+      {
+        category: "Computer Programming 1",
+        title: "Food Delivery Management System",
+        desc: "An end-to-end desktop ordering and dispatch management application built to simplify menu selection, order tracking, and customer billing.",
+        highlights: [
+          "Engineered object-oriented order processing logic using Java in NetBeans.",
+          "Implemented real-time order status updates and automated receipt calculations.",
+          "Created an intuitive desktop user interface for smooth staff operations."
+        ],
+        tags: ["NetBeans", "Java", "Software Development"]
+      }
+    ];
+
+    // Theme Toggle Logic
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const htmlEl = document.documentElement;
+    if (localStorage.getItem('kim-theme') === 'dark') {
+      htmlEl.classList.add('dark');
+    }
+    themeToggleBtn.addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      localStorage.setItem('kim-theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Project Category Filtering
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-plum-900', 'text-white', 'dark:bg-blush-500');
+          b.classList.add('bg-white', 'dark:bg-plum-900', 'text-mauve', 'dark:text-blush-200');
+        });
+        btn.classList.add('bg-plum-900', 'text-white', 'dark:bg-blush-500');
+        btn.classList.remove('bg-white', 'dark:bg-plum-900', 'text-mauve', 'dark:text-blush-200');
+
+        const filter = btn.getAttribute('data-filter');
+        projectCards.forEach(card => {
+          const categories = card.getAttribute('data-category');
+          if (filter === 'all' || categories.includes(filter)) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Project Modal Controls
+    const projectModal = document.getElementById('project-modal');
+    function openProjectModal(index) {
+      const item = projectDetails[index];
+      document.getElementById('modal-category').textContent = item.category;
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-desc').textContent = item.desc;
+
+      const highlightsList = document.getElementById('modal-highlights');
+      highlightsList.innerHTML = item.highlights.map(h => `<li>${h}</li>`).join('');
+
+      const tagsWrap = document.getElementById('modal-tags');
+      tagsWrap.innerHTML = item.tags.map(t => `<span class="px-3 py-1 rounded-full text-xs font-semibold bg-blush-100 text-blush-700 dark:bg-plum-800 dark:text-blush-200">${t}</span>`).join('');
+
+      projectModal.classList.remove('hidden');
+      projectModal.classList.add('flex');
+    }
+    function closeProjectModal() {
+      projectModal.classList.add('hidden');
+      projectModal.classList.remove('flex');
+    }
+
+    // CV Modal Controls
+    const cvModal = document.getElementById('cv-modal');
+    document.getElementById('open-cv-btn').addEventListener('click', () => {
+      cvModal.classList.remove('hidden');
+      cvModal.classList.add('flex');
+    });
+    document.getElementById('close-cv-btn').addEventListener('click', () => {
+      cvModal.classList.add('hidden');
+      cvModal.classList.remove('flex');
+    });
+
+    // Toast Helper
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto px-4 py-3 rounded-2xl bg-plum-900 text-white dark:bg-blush-500 text-xs font-semibold shadow-lg transition-opacity duration-300';
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    // Copy Email Helper (iFrame-safe)
+    function copyEmail() {
+      const emailText = document.getElementById('email-text').textContent;
+      const tempInput = document.createElement('input');
+      tempInput.value = emailText;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast('Email copied to clipboard: ' + emailText);
+    }
+
+    // Contact Form Submission
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('sender-name').value.trim();
+      showToast(`Thank you, ${name}! Your message has been sent to Kim.`);
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
